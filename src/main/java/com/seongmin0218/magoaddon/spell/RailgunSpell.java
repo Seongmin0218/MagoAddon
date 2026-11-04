@@ -470,40 +470,45 @@ public class RailgunSpell extends AbstractSpell {
                         caster
                 );
     }
-
-    public static int getChargeStage(
-            MagicData magicData
-    ) {
+        public static int getChargeStage(
+                MagicData magicData
+        ) {
         int elapsed =
                 magicData.getCastDuration()
                         -
                 magicData.getCastDurationRemaining();
 
         /*
-         * 0.00초 = 1단계
-         * 1.25초 = 2단계
-         * 2.50초 = 3단계
-         * 3.75초 = 4단계
-         * 5.00초 = 5단계
-         */
-        if (elapsed >= 100) {
-            return 5;
+        * 각 충전 단계는 정확히 1초(20 ticks).
+        *
+        * 0.00 ~ 0.99초 = 1단계
+        * 1.00 ~ 1.99초 = 2단계
+        * 2.00 ~ 2.99초 = 3단계
+        * 3.00 ~ 3.99초 = 4단계
+        * 4.00 ~ 5.00초 = 5단계
+        *
+        * 최대 충전 시간은 5초이므로,
+        * 5단계에 진입한 뒤 약 1초 동안 최대 충전 상태가
+        * 유지되고 최종적으로 자동 시전된다.
+        */
+        if (elapsed >= 80) {
+                return 5;
         }
 
-        if (elapsed >= 75) {
-            return 4;
+        if (elapsed >= 60) {
+                return 4;
         }
 
-        if (elapsed >= 50) {
-            return 3;
+        if (elapsed >= 40) {
+                return 3;
         }
 
-        if (elapsed >= 25) {
-            return 2;
+        if (elapsed >= 20) {
+                return 2;
         }
 
         return 1;
-    }
+        }
 
     private void playChargeStageEffect(
             ServerLevel level,
