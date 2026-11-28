@@ -1,0 +1,7 @@
+{
+  "parent": "magoaddon:block/fertilizer_mixer",
+  "textures": {
+    "1": "magoaddon:block/fertilizer_mixer_on",
+    "particle": "magoaddon:block/fertilizer_mixer_on"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "block.magoaddon.fertilizer_mixer": "Fertilizer Mixer",
+  "item.magoaddon.nitrogen_fertilizer": "Nitrogen Fertilizer",
+
+  "container.magoaddon.fertilizer_mixer": "Fertilizer Mixer",
+
+  "gui.magoaddon.fertilizer_mixer.automation_on": "Automation: ON",
+  "gui.magoaddon.fertilizer_mixer.automation_off": "Automation: OFF",
+
+  "gui.magoaddon.fertilizer_mixer.automation_on.tooltip": "External item input and output enabled",
+  "gui.magoaddon.fertilizer_mixer.automation_off.tooltip": "External item input and output disabled",
+
+  "message.magoaddon.fertilizer_mixer.locked": "Fertilizer crafting skill is required.",
+
+  "tooltip.magoaddon.fertilizer_mixer.energy": "Energy: %s / %s FE",
+  "tooltip.magoaddon.fertilizer_mixer.progress": "Progress: %s%%",
+
+  "tooltip.magoaddon.nitrogen_fertilizer": "Instantly grows crops in a 9x9 area."
+}
