@@ -23,13 +23,20 @@ sourceSets.main.resources {
 }
 
 repositories {
+
     maven {
         name = "Iron's Maven - Releases"
         url = uri("https://code.redspace.io/releases")
     }
+
     maven {
         name = "Iron's Maven - Snapshots"
         url = uri("https://code.redspace.io/snapshots")
+    }
+
+    maven {
+        name = "JEI Maven"
+        url = uri("https://maven.blamejared.com/")
     }
 }
 
@@ -87,11 +94,25 @@ configurations {
 }
 
 dependencies {
+
     compileOnly "io.redspace:irons_spellbooks:${irons_spells_version}"
     compileOnly "io.redspace:irons_lib:${irons_lib_version}"
 
     localRuntime "io.redspace:irons_spellbooks:${irons_spells_version}"
     localRuntime "io.redspace:irons_lib:${irons_lib_version}"
+
+    // JEI API
+    compileOnly "mezz.jei:jei-1.21.1-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
+
+    // 개발 환경 JEI 실행
+    localRuntime "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
+    // FTB Chunks Protection API
+    compileOnly files(
+        'libs/ftb-chunks-neoforge-2101.1.22.jar',
+        'libs/ftb-library-neoforge-2101.1.35.jar',
+        'libs/ftb-teams-neoforge-2101.1.10.jar'
+    )
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

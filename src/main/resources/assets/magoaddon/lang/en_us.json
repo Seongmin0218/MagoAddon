@@ -15,5 +15,8 @@
   "tooltip.magoaddon.fertilizer_mixer.energy": "Energy: %s / %s FE",
   "tooltip.magoaddon.fertilizer_mixer.progress": "Progress: %s%%",
 
-  "tooltip.magoaddon.nitrogen_fertilizer": "Instantly grows crops in a 9x9 area."
+  "tooltip.magoaddon.nitrogen_fertilizer": "Instantly grows crops in a 9x9 area.",
+
+  "jei.magoaddon.fertilizer_mixer.time": "Crafting Time: %s seconds",
+  "jei.magoaddon.fertilizer_mixer.energy": "Energy Cost: %s FE"
 }

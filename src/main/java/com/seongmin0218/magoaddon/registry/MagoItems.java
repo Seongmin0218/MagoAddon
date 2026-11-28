@@ -10,6 +10,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.seongmin0218.magoaddon.item.NitrogenFertilizerItem;
+
 
 public final class MagoItems {
 
@@ -25,7 +27,7 @@ public final class MagoItems {
     public static final DeferredItem<Item>
             NITROGEN_FERTILIZER = ITEMS.register(
                     "nitrogen_fertilizer",
-                    () -> new Item(
+                    () -> new NitrogenFertilizerItem(
                             new Item.Properties()
                                     .stacksTo(64)
                     )

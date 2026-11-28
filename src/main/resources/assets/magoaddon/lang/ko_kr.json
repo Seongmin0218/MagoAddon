@@ -15,5 +15,8 @@
   "tooltip.magoaddon.fertilizer_mixer.energy": "저장 전력: %s / %s FE",
   "tooltip.magoaddon.fertilizer_mixer.progress": "제작 진행도: %s%%",
 
-  "tooltip.magoaddon.nitrogen_fertilizer": "9×9 범위의 작물을 즉시 최대 성장시킵니다."
+  "tooltip.magoaddon.nitrogen_fertilizer": "9×9 범위의 작물을 즉시 최대 성장시킵니다.",
+
+  "jei.magoaddon.fertilizer_mixer.time": "제작 시간: %s초",
+  "jei.magoaddon.fertilizer_mixer.energy": "소비 전력: %s FE"
 }
