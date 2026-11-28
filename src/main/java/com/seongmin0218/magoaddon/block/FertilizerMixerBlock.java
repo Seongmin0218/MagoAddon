@@ -28,6 +28,11 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 
+import com.seongmin0218.magoaddon.registry.MagoBlockEntities;
+
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
 public class FertilizerMixerBlock
         extends Block
         implements EntityBlock {
@@ -121,6 +126,42 @@ public class FertilizerMixerBlock
     ) {
 
         return new FertilizerMixerBlockEntity(pos, state);
+    }
+
+    // ==================================================
+    // 서버 틱 연결
+    // ==================================================
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+
+        // 클라이언트에서는 제작 로직을 실행하지 않음.
+        if (level.isClientSide) {
+            return null;
+        }
+
+        // 비료 배합기의 BlockEntity만 처리.
+        if (type != MagoBlockEntities.FERTILIZER_MIXER.get()) {
+            return null;
+        }
+
+        return (tickLevel, pos, tickState, blockEntity) -> {
+
+            if (blockEntity
+                    instanceof FertilizerMixerBlockEntity mixer) {
+
+                FertilizerMixerBlockEntity.serverTick(
+                        tickLevel,
+                        pos,
+                        tickState,
+                        mixer
+                );
+            }
+        };
     }
 
     // ==================================================

@@ -24,6 +24,12 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
+import com.seongmin0218.magoaddon.block.FertilizerMixerBlock;
+import com.seongmin0218.magoaddon.registry.MagoItems;
+
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+
 public class FertilizerMixerBlockEntity extends BlockEntity {
 
     // ==================================================
@@ -186,6 +192,292 @@ public class FertilizerMixerBlockEntity extends BlockEntity {
 
     public ItemStackHandler getInventory() {
         return inventory;
+    }
+
+    // ==================================================
+    // 질소비료 제작 레시피
+    // ==================================================
+
+    private static final ResourceLocation SALTPETER_ID =
+            ResourceLocation.fromNamespaceAndPath(
+                    "immersiveengineering",
+                    "dust_saltpeter"
+            );
+
+    // ==================================================
+    // 서버 틱 처리
+    // ==================================================
+
+    public static void serverTick(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            FertilizerMixerBlockEntity mixer
+    ) {
+
+        if (level.isClientSide || mixer.isRemoved()) {
+            return;
+        }
+
+        boolean working = mixer.tickCrafting();
+
+        // 실제 제작 상태가 변경되었을 때만
+        // ON/OFF 블록 모델을 변경한다.
+        if (state.getValue(FertilizerMixerBlock.LIT)
+                != working) {
+
+            level.setBlock(
+                    pos,
+                    state.setValue(
+                            FertilizerMixerBlock.LIT,
+                            working
+                    ),
+                    Block.UPDATE_CLIENTS
+            );
+        }
+    }
+
+    // ==================================================
+    // 제작 진행 처리
+    // ==================================================
+
+    private boolean tickCrafting() {
+
+        // ----------------------------------------------
+        // 1. 재료 슬롯 탐색
+        // ----------------------------------------------
+
+        int saltpeterSlot = findSaltpeterSlot();
+
+        int boneMealSlot =
+                findInputSlot(Items.BONE_MEAL);
+
+        int rottenFleshSlot =
+                findInputSlot(Items.ROTTEN_FLESH);
+
+        // 재료가 부족하면 진행도 초기화.
+        if (saltpeterSlot < 0
+                || boneMealSlot < 0
+                || rottenFleshSlot < 0) {
+
+            setProgress(0);
+
+            return false;
+        }
+
+        // ----------------------------------------------
+        // 2. 결과물 생성 가능 여부 확인
+        // ----------------------------------------------
+
+        ItemStack result = new ItemStack(
+                MagoItems.NITROGEN_FERTILIZER.get(),
+                1
+        );
+
+        // 결과물 슬롯이 가득 차면 일시정지.
+        if (!canAcceptResult(result)) {
+            return false;
+        }
+
+        // ----------------------------------------------
+        // 3. 필요 전력 확인
+        // ----------------------------------------------
+
+        // 전력이 부족하면 진행도를 유지한 채 정지.
+        if (!hasEnergy(ENERGY_PER_TICK)) {
+            return false;
+        }
+
+        // ----------------------------------------------
+        // 4. 진행도 유효성 확인
+        // ----------------------------------------------
+
+        // 이전 테스트용 NBT나 비정상 저장 데이터로
+        // 완료 상태가 들어온 경우 초기화.
+        if (progress >= CRAFT_TIME) {
+            setProgress(0);
+        }
+
+        // ----------------------------------------------
+        // 5. 전력 소비 및 제작 진행
+        // ----------------------------------------------
+
+        if (!consumeEnergy(ENERGY_PER_TICK)) {
+            return false;
+        }
+
+        setProgress(progress + 1);
+
+        // ----------------------------------------------
+        // 6. 제작 완료
+        // ----------------------------------------------
+
+        if (progress >= CRAFT_TIME) {
+
+            finishCraft(
+                    saltpeterSlot,
+                    boneMealSlot,
+                    rottenFleshSlot,
+                    result
+            );
+
+            setProgress(0);
+        }
+
+        return true;
+    }
+
+    // ==================================================
+    // 질산칼륨 가루 슬롯 탐색
+    // ==================================================
+
+    private int findSaltpeterSlot() {
+
+        for (int slot = 0;
+            slot < INPUT_SLOT_COUNT;
+            slot++) {
+
+            ItemStack stack =
+                    inventory.getStackInSlot(slot);
+
+            if (stack.isEmpty()) {
+                continue;
+            }
+
+            ResourceLocation itemId =
+                    BuiltInRegistries.ITEM.getKey(
+                            stack.getItem()
+                    );
+
+            if (SALTPETER_ID.equals(itemId)) {
+                return slot;
+            }
+        }
+
+        return -1;
+    }
+
+    // ==================================================
+    // 일반 재료 슬롯 탐색
+    // ==================================================
+
+    private int findInputSlot(
+            net.minecraft.world.item.Item item
+    ) {
+
+        for (int slot = 0;
+            slot < INPUT_SLOT_COUNT;
+            slot++) {
+
+            ItemStack stack =
+                    inventory.getStackInSlot(slot);
+
+            if (!stack.isEmpty() && stack.is(item)) {
+                return slot;
+            }
+        }
+
+        return -1;
+    }
+
+    // ==================================================
+    // 결과물 슬롯 검사
+    // ==================================================
+
+    private boolean canAcceptResult(ItemStack result) {
+
+        if (result.isEmpty()) {
+            return false;
+        }
+
+        ItemStack output =
+                inventory.getStackInSlot(OUTPUT_SLOT);
+
+        int slotLimit =
+                inventory.getSlotLimit(OUTPUT_SLOT);
+
+        // 결과물 슬롯이 비어 있는 경우.
+        if (output.isEmpty()) {
+
+            return result.getCount() <= Math.min(
+                    slotLimit,
+                    result.getMaxStackSize()
+            );
+        }
+
+        // 기존 결과물과 같은 아이템인지 확인.
+        if (!ItemStack.isSameItemSameComponents(
+                output,
+                result
+        )) {
+
+            return false;
+        }
+
+        int maxCount = Math.min(
+                slotLimit,
+                output.getMaxStackSize()
+        );
+
+        return output.getCount()
+                + result.getCount()
+                <= maxCount;
+    }
+
+    // ==================================================
+    // 실제 제작 완료 처리
+    // ==================================================
+
+    private void finishCraft(
+            int saltpeterSlot,
+            int boneMealSlot,
+            int rottenFleshSlot,
+            ItemStack result
+    ) {
+
+        // 재료를 각 1개씩 소비.
+        inventory.extractItem(
+                saltpeterSlot,
+                1,
+                false
+        );
+
+        inventory.extractItem(
+                boneMealSlot,
+                1,
+                false
+        );
+
+        inventory.extractItem(
+                rottenFleshSlot,
+                1,
+                false
+        );
+
+        // 결과물 슬롯에 질소비료 추가.
+        ItemStack output =
+                inventory.getStackInSlot(OUTPUT_SLOT);
+
+        if (output.isEmpty()) {
+
+            inventory.setStackInSlot(
+                    OUTPUT_SLOT,
+                    result.copy()
+            );
+
+        } else {
+
+            ItemStack newOutput = output.copy();
+
+            newOutput.grow(result.getCount());
+
+            inventory.setStackInSlot(
+                    OUTPUT_SLOT,
+                    newOutput
+            );
+        }
+
+        setChanged();
     }
 
     // ==================================================
