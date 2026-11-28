@@ -12,6 +12,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.items.IItemHandler;
+
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -205,16 +214,190 @@ public class FertilizerMixerBlockEntity extends BlockEntity {
         }
     }
 
-    // ==================================================
-    // 자동화 상태
-    // ==================================================
+// ==================================================
+// 농부 사용 권한
+// ==================================================
 
-    public boolean isAutomationEnabled() {
-        return automationEnabled;
+public static final String REQUIRED_SKILL_TAG =
+        "ps_farm_fertilizer";
+
+public static boolean canUse(Player player) {
+
+    return player instanceof ServerPlayer
+            && !(player instanceof FakePlayer)
+            && !player.isSpectator()
+            && player.getTags().contains(
+                    REQUIRED_SKILL_TAG
+            );
+}
+
+// ==================================================
+// 재료 아이템 검사
+// ==================================================
+
+public static boolean isInputItem(ItemStack stack) {
+
+    if (stack.isEmpty()) {
+        return false;
     }
 
-    // 자동화 상태 변경 기능은
-    // GUI 및 서버 권한 검사 구현 단계에서 추가.
+    if (stack.is(Items.BONE_MEAL)
+            || stack.is(Items.ROTTEN_FLESH)) {
+
+        return true;
+    }
+
+    return BuiltInRegistries.ITEM
+            .getKey(stack.getItem())
+            .equals(
+                    ResourceLocation.fromNamespaceAndPath(
+                            "immersiveengineering",
+                            "dust_saltpeter"
+                    )
+            );
+}
+
+// ==================================================
+// 자동화 상태
+// ==================================================
+
+public boolean isAutomationEnabled() {
+    return automationEnabled;
+}
+
+public void setAutomationEnabled(boolean enabled) {
+
+    if (level == null
+            || level.isClientSide
+            || isRemoved()) {
+
+        return;
+    }
+
+    if (automationEnabled == enabled) {
+        return;
+    }
+
+    automationEnabled = enabled;
+
+    setChanged();
+
+    // 외부 설비가 캐시한 Capability를 갱신.
+    level.invalidateCapabilities(worldPosition);
+}
+
+// ==================================================
+// 외부 아이템 입출력 Capability
+// ==================================================
+
+private boolean canExternalAccess() {
+
+    return automationEnabled
+            && level != null
+            && !level.isClientSide
+            && !isRemoved();
+}
+
+private final IItemHandler automationItemHandler =
+        new IItemHandler() {
+
+            @Override
+            public int getSlots() {
+                return TOTAL_SLOT_COUNT;
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+
+                if (!canExternalAccess()
+                        || slot < 0
+                        || slot >= TOTAL_SLOT_COUNT) {
+
+                    return ItemStack.EMPTY;
+                }
+
+                return inventory
+                        .getStackInSlot(slot)
+                        .copy();
+            }
+
+            @Override
+            public ItemStack insertItem(
+                    int slot,
+                    ItemStack stack,
+                    boolean simulate
+            ) {
+
+                if (!canExternalAccess()
+                        || slot < 0
+                        || slot >= INPUT_SLOT_COUNT
+                        || !isInputItem(stack)) {
+
+                    return stack;
+                }
+
+                return inventory.insertItem(
+                        slot,
+                        stack,
+                        simulate
+                );
+            }
+
+            @Override
+            public ItemStack extractItem(
+                    int slot,
+                    int amount,
+                    boolean simulate
+            ) {
+
+                if (!canExternalAccess()
+                        || slot != OUTPUT_SLOT
+                        || amount <= 0) {
+
+                    return ItemStack.EMPTY;
+                }
+
+                return inventory.extractItem(
+                        slot,
+                        amount,
+                        simulate
+                );
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+
+                if (!canExternalAccess()
+                        || slot < 0
+                        || slot >= TOTAL_SLOT_COUNT) {
+
+                    return 0;
+                }
+
+                return inventory.getSlotLimit(slot);
+            }
+
+            @Override
+            public boolean isItemValid(
+                    int slot,
+                    ItemStack stack
+            ) {
+
+                return canExternalAccess()
+                        && slot >= 0
+                        && slot < INPUT_SLOT_COUNT
+                        && isInputItem(stack);
+            }
+        };
+
+public IItemHandler getAutomationItemHandler() {
+
+    if (!canExternalAccess()) {
+        return null;
+    }
+
+    return automationItemHandler;
+}
 
     // ==================================================
     // 블록 철거 시 아이템 드롭
@@ -303,8 +486,18 @@ public class FertilizerMixerBlockEntity extends BlockEntity {
                 CRAFT_TIME
         );
 
+        boolean previousAutomationState =
+                automationEnabled;
+
         automationEnabled =
                 tag.getBoolean("AutomationEnabled");
+
+        if (previousAutomationState != automationEnabled
+                && level != null
+                && !level.isClientSide) {
+
+            level.invalidateCapabilities(worldPosition);
+        }
 
         if (tag.contains("Inventory", Tag.TAG_COMPOUND)) {
 

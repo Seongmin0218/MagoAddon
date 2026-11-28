@@ -14,6 +14,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 
+import com.seongmin0218.magoaddon.registry.MagoMenus;
+
 import org.slf4j.Logger;
 
 @Mod(MagoAddon.MOD_ID)
@@ -35,6 +37,9 @@ public class MagoAddon {
 
         // BlockEntity
         MagoBlockEntities.register(modEventBus);
+
+        // Menu
+        MagoMenus.register(modEventBus);
 
         // FE 및 기계 Capability
         modEventBus.addListener(

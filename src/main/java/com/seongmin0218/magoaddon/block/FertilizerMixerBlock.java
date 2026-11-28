@@ -19,6 +19,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
+import com.seongmin0218.magoaddon.menu.FertilizerMixerMenu;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+
 public class FertilizerMixerBlock
         extends Block
         implements EntityBlock {
@@ -112,6 +121,77 @@ public class FertilizerMixerBlock
     ) {
 
         return new FertilizerMixerBlockEntity(pos, state);
+    }
+
+    // ==================================================
+    // 우클릭 GUI 열기
+    // ==================================================
+
+    @Override
+    protected InteractionResult useWithoutItem(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            BlockHitResult hitResult
+    ) {
+
+        // GUI 실행 여부는 서버에서 판단.
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        if (!(player instanceof ServerPlayer serverPlayer)) {
+            return InteractionResult.FAIL;
+        }
+
+        // 비료 제작술 해금 및 FakePlayer 검사.
+        if (!FertilizerMixerBlockEntity.canUse(serverPlayer)) {
+
+            serverPlayer.displayClientMessage(
+
+                    Component.translatable(
+                            "message.magoaddon.fertilizer_mixer.locked"
+                    ),
+
+                    true
+            );
+
+            return InteractionResult.CONSUME;
+        }
+
+        if (!(level.getBlockEntity(pos)
+                instanceof FertilizerMixerBlockEntity mixer)) {
+
+            return InteractionResult.FAIL;
+        }
+
+        serverPlayer.openMenu(
+
+                new SimpleMenuProvider(
+
+                        (containerId, playerInventory, menuPlayer) -> {
+
+                            if (!FertilizerMixerBlockEntity
+                                    .canUse(menuPlayer)) {
+
+                                return null;
+                            }
+
+                            return new FertilizerMixerMenu(
+                                    containerId,
+                                    playerInventory,
+                                    mixer
+                            );
+                        },
+
+                        Component.translatable(
+                                "container.magoaddon.fertilizer_mixer"
+                        )
+                )
+        );
+
+        return InteractionResult.CONSUME;
     }
 
     // ==================================================

@@ -9,15 +9,33 @@ public final class MagoCapabilities {
             RegisterCapabilitiesEvent event
     ) {
 
+        // ==================================================
+        // FE 전력 공급
+        // ==================================================
+
         event.registerBlockEntity(
+
                 Capabilities.EnergyStorage.BLOCK,
+
                 MagoBlockEntities.FERTILIZER_MIXER.get(),
+
                 (blockEntity, side) ->
                         blockEntity.getEnergyStorage()
         );
 
-        // 아이템 Capability는 아직 등록하지 않음.
-        // 이후 농부의 자동화 ON/OFF 기능과 함께 등록.
+        // ==================================================
+        // 외부 아이템 입출력
+        // ==================================================
+
+        event.registerBlockEntity(
+
+                Capabilities.ItemHandler.BLOCK,
+
+                MagoBlockEntities.FERTILIZER_MIXER.get(),
+
+                (blockEntity, side) ->
+                        blockEntity.getAutomationItemHandler()
+        );
     }
 
     private MagoCapabilities() {
