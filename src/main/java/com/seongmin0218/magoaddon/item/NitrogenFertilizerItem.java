@@ -237,6 +237,12 @@ public class NitrogenFertilizerItem extends Item {
         BlockState clickedState =
                 level.getBlockState(clickedPos);
 
+        // ED 민트는 성장 단계가 없는 확산형 식물.
+        // 일반 작물 성장과 별도로 처리한다.
+        if (MintGrowth.isSupportedMint(clickedState)) {
+            return MintGrowth.growMint(context);
+        }
+
         // 과수 묘목은 범위 작물 성장과 별도로 처리.
         if (FruitTreeGrowth.isSupportedSapling(clickedState)) {
             return FruitTreeGrowth.growSapling(context);
