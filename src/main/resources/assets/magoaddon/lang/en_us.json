@@ -1,3 +1,4 @@
+
 {
   "block.magoaddon.fertilizer_mixer": "Fertilizer Mixer",
   "item.magoaddon.nitrogen_fertilizer": "Nitrogen Fertilizer",
@@ -18,5 +19,36 @@
   "tooltip.magoaddon.nitrogen_fertilizer": "Instantly grows crops in a 9x9 area.",
 
   "jei.magoaddon.fertilizer_mixer.time": "Crafting Time: %s seconds",
-  "jei.magoaddon.fertilizer_mixer.energy": "Energy Cost: %s FE"
+  "jei.magoaddon.fertilizer_mixer.energy": "Energy Cost: %s FE",
+
+  "item.magoaddon.myrmex_extract": "Myrmex Extract",
+  "item.magoaddon.stymphalian_meat": "Stymphalian Meat",
+  "item.magoaddon.yuki_onna_frost_crystal": "Yuki-Onna's Frost Crystal",
+  "item.magoaddon.hullbreaker_fillet": "Hullbreaker Fillet",
+  "item.magoaddon.amethyst_truffle": "Amethyst Truffle",
+  "item.magoaddon.celestial_vegetable": "Celestial Vegetable",
+  "item.magoaddon.rainbow_berry": "Rainbow Fruit",
+  "item.magoaddon.flower_of_evil": "Flower of Evil",
+  "item.magoaddon.love_chestnuts": "Chestnuts of Love",
+  "item.magoaddon.jam_of_crossed_love": "Jam of Crossed Love",
+
+  "item.magoaddon.fire_dragon_tail_red": "Fire Dragon Tail Meat (Red)",
+  "item.magoaddon.fire_dragon_tail_green": "Fire Dragon Tail Meat (Green)",
+  "item.magoaddon.fire_dragon_tail_bronze": "Fire Dragon Tail Meat (Bronze)",
+  "item.magoaddon.fire_dragon_tail_gray": "Fire Dragon Tail Meat (Gray)",
+
+  "item.magoaddon.ice_dragon_tail_blue": "Ice Dragon Tail Meat (Blue)",
+  "item.magoaddon.ice_dragon_tail_sapphire": "Ice Dragon Tail Meat (Sapphire)",
+  "item.magoaddon.ice_dragon_tail_silver": "Ice Dragon Tail Meat (Silver)",
+  "item.magoaddon.ice_dragon_tail_white": "Ice Dragon Tail Meat (White)",
+
+  "item.magoaddon.cockatrice_egg_wash": "Cockatrice Egg Wash",
+  "item.magoaddon.thermidor_sauce": "Thermidor Sauce",
+  "item.magoaddon.duxelles": "Duxelles",
+  "item.magoaddon.stymphalian_meat_brandy_aged": "Brandy-Aged Stymphalian Meat",
+  "item.magoaddon.pastry_sheet": "Pastry Sheet",
+  "item.magoaddon.frost_cream": "Frost Cream",
+  "item.magoaddon.choux": "Choux",
+  "item.magoaddon.roll_cake_sheet": "Roll Cake Sheet",
+  "item.magoaddon.joconde_sheet": "Joconde Sheet"
 }

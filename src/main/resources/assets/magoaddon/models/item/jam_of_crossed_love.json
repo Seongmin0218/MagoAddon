@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "magoaddon:item/jam_of_crossed_love"
+  }
+}

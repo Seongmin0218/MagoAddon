@@ -1,3 +1,4 @@
+
 {
   "block.magoaddon.fertilizer_mixer": "비료 배합기",
   "item.magoaddon.nitrogen_fertilizer": "질소비료",
@@ -18,5 +19,36 @@
   "tooltip.magoaddon.nitrogen_fertilizer": "9×9 범위의 작물을 즉시 최대 성장시킵니다.",
 
   "jei.magoaddon.fertilizer_mixer.time": "제작 시간: %s초",
-  "jei.magoaddon.fertilizer_mixer.energy": "소비 전력: %s FE"
+  "jei.magoaddon.fertilizer_mixer.energy": "소비 전력: %s FE",
+
+  "item.magoaddon.myrmex_extract": "마이어맥스 진액",
+  "item.magoaddon.stymphalian_meat": "스팀팔리아 고기",
+  "item.magoaddon.yuki_onna_frost_crystal": "설녀의 서리 결정",
+  "item.magoaddon.hullbreaker_fillet": "헐브레이커 필렛",
+  "item.magoaddon.amethyst_truffle": "수정 트러플",
+  "item.magoaddon.celestial_vegetable": "선계 채소",
+  "item.magoaddon.rainbow_berry": "무지개 열매",
+  "item.magoaddon.flower_of_evil": "악의 꽃",
+  "item.magoaddon.love_chestnuts": "사랑 밤",
+  "item.magoaddon.jam_of_crossed_love": "엇갈린 사랑 잼",
+
+  "item.magoaddon.fire_dragon_tail_red": "화룡 꼬리살 (적색)",
+  "item.magoaddon.fire_dragon_tail_green": "화룡 꼬리살 (녹색)",
+  "item.magoaddon.fire_dragon_tail_bronze": "화룡 꼬리살 (청동색)",
+  "item.magoaddon.fire_dragon_tail_gray": "화룡 꼬리살 (회색)",
+
+  "item.magoaddon.ice_dragon_tail_blue": "빙룡 꼬리살 (청색)",
+  "item.magoaddon.ice_dragon_tail_sapphire": "빙룡 꼬리살 (사파이어)",
+  "item.magoaddon.ice_dragon_tail_silver": "빙룡 꼬리살 (은색)",
+  "item.magoaddon.ice_dragon_tail_white": "빙룡 꼬리살 (백색)",
+
+  "item.magoaddon.cockatrice_egg_wash": "코카트리스 계란물",
+  "item.magoaddon.thermidor_sauce": "테르미도르 소스",
+  "item.magoaddon.duxelles": "뒥셀",
+  "item.magoaddon.stymphalian_meat_brandy_aged": "브랜디 숙성 스팀팔리아 고기",
+  "item.magoaddon.pastry_sheet": "페이스트리 시트",
+  "item.magoaddon.frost_cream": "서리 크림",
+  "item.magoaddon.choux": "슈",
+  "item.magoaddon.roll_cake_sheet": "롤케이크 시트",
+  "item.magoaddon.joconde_sheet": "조콩드 시트"
 }

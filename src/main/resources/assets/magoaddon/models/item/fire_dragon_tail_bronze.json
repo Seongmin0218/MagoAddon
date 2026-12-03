@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "magoaddon:item/fire_dragon_tail_bronze"
+  }
+}

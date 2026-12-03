@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "magoaddon:ice_dragon_tail_blue",
+    "magoaddon:ice_dragon_tail_sapphire",
+    "magoaddon:ice_dragon_tail_silver",
+    "magoaddon:ice_dragon_tail_white"
+  ]
+}

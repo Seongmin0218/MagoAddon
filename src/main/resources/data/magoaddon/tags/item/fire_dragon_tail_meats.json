@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "magoaddon:fire_dragon_tail_red",
+    "magoaddon:fire_dragon_tail_green",
+    "magoaddon:fire_dragon_tail_bronze",
+    "magoaddon:fire_dragon_tail_gray"
+  ]
+}

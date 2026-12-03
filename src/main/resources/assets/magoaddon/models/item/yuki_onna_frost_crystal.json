@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "magoaddon:item/yuki_onna_frost_crystal"
+  }
+}
